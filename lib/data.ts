@@ -62,9 +62,9 @@ export const faq=[
   ],
   [
     "How can I book an appointment?",
-    "Call us with your preferred time.<br>Wait for confirmation before visiting.",
+    "Call or send a WhatsApp message.<br>Wait for confirmation before visiting.",
     "अपॉइंटमेंट कैसे लें?",
-    "फ़ोन पर अपना पसंदीदा समय बताएँ।<br>आने से पहले समय की पुष्टि कर लें।"
+    "फ़ोन करें या WhatsApp पर संदेश भेजें।<br>आने से पहले समय की पुष्टि कर लें।"
   ],
   [
     "What should I wear during treatment?",

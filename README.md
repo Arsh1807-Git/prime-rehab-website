@@ -2,7 +2,7 @@
 
 ## View the design
 
-Open Prime-Rehab-Preview.html in Chrome or Edge. It works offline, including Hindi, service pages, the body explorer, gallery and appointment form. It uses system fonts, local SVG icons and CSS motion. It does not send data or include admin access. The production app adds Lora, DM Sans, Noto Sans Devanagari, Lucide and Framer Motion.
+Open Prime-Rehab-Preview.html in Chrome or Edge. All public booking buttons open WhatsApp at the number in lib/clinic.ts. Visitors review and send a draft in English or Hindi. No public booking form is shown and no WhatsApp request is stored in Supabase. The clinic confirms availability directly. The WhatsApp link works without environment variables.
 
 ## Run the full application
 
@@ -16,7 +16,7 @@ Open http://localhost:3000 and /hi for Hindi. Each header destination has a sepa
 
 The default is a private draft. Leave PUBLISH_REVIEWED=false until the clinical, identity and image checks below are complete. This disables indexing, appointment submissions and admin data access. Use private deployment protection as well, since robots settings do not restrict access.
 
-## Supabase setup
+## Optional legacy Supabase setup for the separate admin system
 
 1. Use a dedicated Supabase project. Run schema.sql once in its SQL editor. The table has row-level security enabled and no direct client policies. Only server routes use the service role. The unique index blocks repeated active requests at the same time for the same normalized phone number. The trigger limits requests by number to five per 15 minutes.
 2. In Supabase Auth disable public self-registration and create a staff account with a strong unique password. Copy its Auth UUID into ADMIN_USER_IDS. Separate additional UUIDs with commas. Keep staff accounts individual. Remove IDs immediately when access changes.
@@ -29,7 +29,7 @@ The default is a private draft. Leave PUBLISH_REVIEWED=false until the clinical,
 - The clinic phone is +91 80524 46256. Edit lib/clinic.ts for the contact number with country code, WhatsApp number, email, social links, opening hours, weekly holidays, consultation fees, home visit charges, registration number, image paths and address. Include descriptive labels in free-text values. Enter only trusted links. Use the Google Maps embed URL for mapEmbed and a verified directions URL for directions. Confirm the street spelling, locality, postal code and map pin before setting addressVerified to true. The current site shows only Sohawal, Ayodhya.
 - Check Dr. Mohd Kashif Sabeel Khan's exact professional name, BPT qualification, experience, registration and permitted title. Verify the listed services, including invasive procedures, with the practitioner. Obtain professional approval of both language versions before public release. No certifications or reviews were inferred.
 - lib/data.ts holds service rows in matching order for English and Hindi. Keep slugs stable. The remaining bilingual copy and body-area links are in lib/render.ts. This renderer accepts trusted editorial text only. Do not insert patient submissions or untrusted HTML. Styling is in public/site.css. Interaction logic is in public/interact.js. The Next.js entry and Framer Motion wrapper live in app/[[...path]]. The admin dashboard uses Tailwind CSS.
-- public/logo.png is the supplied banner. Its symbol is shown beside the typeset clinic name. doctor.png, clinic.png and entrance.png are supplied photographs. therapy.webp and home.webp are AI-generated illustrations, not actual clinic sessions or endorsements. Approve or replace them before publishing. Only add photographs and reviews with permission. Add gallery entries as [path, English caption, Hindi caption]. Add reviews as objects with quote, hindi and author. Empty sections for patient reviews and real session photos have no sample data.
+- public/logo.png is the blue and green running figure supplied by the clinic. It is shown beside the typeset clinic name. doctor.png, clinic.png and entrance.png are supplied photographs. therapy.webp and home.webp are AI-generated illustrations, not actual clinic sessions or endorsements. Approve or replace them before publishing. Only add photographs and reviews with permission. Add gallery entries as [path, English caption, Hindi caption]. Add reviews as objects with quote, hindi and author. Empty sections for patient reviews and real session photos have no sample data.
 - Clinical review references include [NHS physiotherapy](https://www.nhs.uk/tests-and-treatments/physiotherapy/), [NCCIH cupping](https://www.nccih.nih.gov/health/cupping) and [Cleveland Clinic dry needling](https://my.clevelandclinic.org/health/treatments/16542-dry-needling). The body explorer directs visitors to services without making a diagnosis.
 
 ## Test and deploy on Vercel
@@ -49,4 +49,4 @@ The browser tests regenerate the offline file. Set CHROME_PATH to an installed C
 
 ## Verification scope
 
-The standalone rendering, bilingual service data, browser interactions, form validation, and simulated booking responses were tested locally. A production build, Supabase integration, live deployment and Lighthouse scoring still require an online environment and configured accounts.
+The standalone rendering, bilingual service data, browser interactions, form validation, and WhatsApp destinations were tested locally. A production build, Supabase integration, live deployment and Lighthouse scoring still require an online environment and configured accounts.

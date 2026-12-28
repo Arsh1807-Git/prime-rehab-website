@@ -3,8 +3,14 @@ import {treatments,hindi,faq,pages,pageLabels} from './data.ts'
 export const esc=(v:string)=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function render(hi:boolean,slug:string,enabled:boolean,icon:(s:string)=>string,page=''){
  const t=(a:string,b:string)=>hi?b:a, list=hi?hindi:treatments,root=hi?'/hi':'/', route=(s:string)=>root+(hi?'/':'')+'treatments/'+s
- const book=t('Book Appointment','अपॉइंटमेंट लें'), home=t('Request Home Visit','घर पर सेवा लें')
- const button=(label=book,id=slug)=>`<button class="btn" data-book="${id}">${icon('CalendarDays')}${label}</button>`
+ const book=t('Book on WhatsApp','WhatsApp पर बुक करें'), home=t('Request Home Visit','घर पर सेवा लें')
+ const button=(label=book,id=slug)=>{
+  const message=id==='home'||(!id&&page==='home-visits')
+   ? t('Hello Prime Rehab, I would like to request a home visit. Could you share your availability?', 'नमस्ते, मुझे घर पर फिजियोथेरेपी चाहिए। कृपया उपलब्ध समय बताइए।')
+   : t('Hello Prime Rehab, I would like to book a physiotherapy appointment. What times are available?', 'नमस्ते, मुझे फिजियोथेरेपी के लिए अपॉइंटमेंट लेना है। कृपया उपलब्ध समय बताइए।')
+  const href='https://wa.me/'+c.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(message)
+  return `<a class="btn" data-book="${id}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label.includes('WhatsApp')?label:label+' · WhatsApp'}">${icon('MessageCircle')}${label}</a>`
+ }
  const link=(i:number)=>`<a class="treatment" href="${route(list[i][0])}">${icon(['Bone','Brain','Activity','HeartPulse','Spine','Joint','BrainCircuit','Waves','Dumbbell','Cup','Syringe','Bandage','House'][i])}<span>${list[i][1]}</span>${icon('ArrowUpRight')}</a>`
  const url=(id:string,h=hi)=>(h?'/hi':'')+(id?'/'+id:'')||'/'
  const current=slug?'treatments':page
@@ -24,7 +30,7 @@ export function render(hi:boolean,slug:string,enabled:boolean,icon:(s:string)=>s
  const hero=()=>`<div class="wrap hero split"><div class="intro"><div class="location">${icon('MapPin')}${t('Sohawal, Ayodhya','सोहावल, अयोध्या')}</div>
  <h1>${t('Move Better.<br>Feel Stronger.<br><em>Live Freely.</em>','बेहतर चलें।<br>मज़बूत बनें।<br><em>खुलकर जिएँ।</em>')}</h1>
  <p>${t('Personalised physiotherapy and rehabilitation in Ayodhya to help you manage pain, improve mobility and return to the activities you love.','अयोध्या में व्यक्तिगत फिजियोथेरेपी और पुनर्वास, ताकि आप दर्द को संभाल सकें, बेहतर चल सकें और अपने पसंदीदा काम फिर से कर सकें।')}</p>
- <div class="actions">${button(t('Book an Appointment','अपॉइंटमेंट लें'))}<a class="btn ghost" href="${url('treatments')}" >${t('Explore Treatments','उपचार देखें')}${icon('ArrowRight')}</a></div></div>
+ <div class="actions">${button()}<a class="btn ghost" href="${url('treatments')}" >${t('Explore Treatments','उपचार देखें')}${icon('ArrowRight')}</a></div></div>
  <div class="photo cover"><img src="${c.hero}" fetchpriority="high" alt="${t('Illustrative shoulder mobility session','कंधे के व्यायाम का उदाहरण')}"></div></div>
  <div class="trust"><div class="wrap">${(hi?['योग्य फिजियोथेरेपिस्ट','व्यक्तिगत उपचार','घर पर सेवा उपलब्ध','पुनर्वास सहायता']:['Qualified Physiotherapist','Personalised Treatment','Home Visits Available','Rehabilitation Support']).map((s,i)=>`<div>${icon(['BadgeCheck','HeartHandshake','House','Activity'][i])}${s}</div>`).join('')}</div></div>`
  const about=()=>`<section id="about" class="wrap split">${pic(c.gallery[0][0],c.gallery[0][hi?2:1],'room')}<div>${title(t('About our clinic · Est. 2026','हमारा क्लिनिक · स्थापित 2026'),t('Your Recovery, Our Priority','आपकी सेहत, हमारी प्राथमिकता'))}
@@ -42,11 +48,10 @@ export function render(hi:boolean,slug:string,enabled:boolean,icon:(s:string)=>s
  const displayPhone=c.phone.replace(/^([+]91)([0-9]{5})([0-9]{5})$/,'$1 $2 $3')
  const call=c.phone?`<a class="phone" href="tel:${c.phone}">${icon('Phone')}${displayPhone}</a>`:''
  const quickCall=c.phone?`<a href="tel:${c.phone}">${icon('Phone')}${t('Call','कॉल')}</a>`:''
- const wa=c.whatsapp?`<a href="https://wa.me/${c.whatsapp.replace(/\D/g,'')}?text=Appointment%20enquiry">${icon('MessageCircle')}WhatsApp</a>`:''
  const contact=()=>`<section id="contact" class="wrap split">
  <div><div class="eyebrow">Prime Rehab &amp; Physiotherapy Clinic</div><h1>${t('Contact Us','संपर्क करें')}</h1>
- <p>${t('Call us to ask about treatment, choose a visit time or arrange care at home.','उपचार, अपॉइंटमेंट या घर पर सेवा के लिए हमें फ़ोन करें।')}</p>
- ${call} ${wa} ${c.email?`<a href="mailto:${c.email}">${c.email}</a>`:''}${[c.hours,c.holidays,c.fees,c.homeFees].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${c.social.map(s=>`<a href="${s.url}">${esc(s.name)}</a>`).join(' ')}${c.directions?`<a href="${c.directions}">${t('Get directions','रास्ता देखें')}</a>`:''}<p class="address">${icon('MapPin')} ${c.addressVerified?esc(c.address):t('Sohawal, Ayodhya, Uttar Pradesh, India','सोहावल, अयोध्या, उत्तर प्रदेश, भारत')}</p>
+ <p>${t('Call or message us on WhatsApp to book a clinic appointment or home visit.','अपॉइंटमेंट या घर पर सेवा के लिए फ़ोन करें या WhatsApp पर संदेश भेजें।')}</p>
+ ${call}  ${c.email?`<a href="mailto:${c.email}">${c.email}</a>`:''}${[c.hours,c.holidays,c.fees,c.homeFees].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('')}${c.social.map(s=>`<a href="${s.url}">${esc(s.name)}</a>`).join(' ')}${c.directions?`<a href="${c.directions}">${t('Get directions','रास्ता देखें')}</a>`:''}<p class="address">${icon('MapPin')} ${c.addressVerified?esc(c.address):t('Sohawal, Ayodhya, Uttar Pradesh, India','सोहावल, अयोध्या, उत्तर प्रदेश, भारत')}</p>
  ${button()}<p class="confirm">${t('Please confirm your appointment before visiting.','आने से पहले अपने समय की पुष्टि कर लें।')}</p></div>
  ${c.mapEmbed?`<iframe loading="lazy" title="Google Maps" src="${c.mapEmbed}"></iframe>`:pic(c.gallery[1][0],c.gallery[1][hi?2:1],'entrance')}</section>`
  const content:Record<string,()=>string>={
@@ -58,15 +63,7 @@ export function render(hi:boolean,slug:string,enabled:boolean,icon:(s:string)=>s
  return '<main class="page-'+page+'">'+(page&&page!=='contact'?body.replace('<h2>','<h1 class="pageTitle">').replace('</h2>','</h1>'):body)+'</main>'}
  const footer=`<footer><div class="wrap endbar">${brand}<div>${t('Relief, Mobility, Strength','राहत, गतिशीलता, शक्ति')}<br>Pain Se Relief, Better Life Ki Taraf</div>
  <a class="more" href="${url('contact')}">${t('Contact Us','संपर्क करें')} ${icon('ArrowRight')}</a></div>
- <div class="wrap review">${c.reviewed?'':t('Preview · Clinical information and credentials pending review.','पूर्वावलोकन · चिकित्सा जानकारी और योग्यता की पुष्टि बाकी है।')}</div></footer><aside>${quickCall}${wa}${button()}</aside>`
+ <div class="wrap review">${c.reviewed?'':t('Preview · Clinical information and credentials pending review.','पूर्वावलोकन · चिकित्सा जानकारी और योग्यता की पुष्टि बाकी है।')}</div></footer><aside>${quickCall}${button()}</aside>`
  const close=`<button type="button" class="close" aria-label="${t('Close','बंद करें')}">${icon('X')}</button>`
- const input=(k:string,a:string,b:string,attr='')=>`<label>${t(a,b)}<input name="${k}" ${attr}></label>`
- return header+(service||main())+footer+`<dialog id="light">${close}<img alt=""></dialog><dialog id="booking">${close}<h2>${t('Request an appointment','अपॉइंटमेंट का अनुरोध')}</h2><p>${t('Your visit is only booked after the clinic confirms. All times are in IST.','क्लिनिक की पुष्टि के बाद ही समय तय होगा। सभी समय भारतीय हैं।')}</p>
- ${enabled?'':`<p class="notice">${t('Preview only. Online requests are unavailable. No information will be sent.','केवल पूर्वावलोकन। ऑनलाइन अनुरोध उपलब्ध नहीं हैं। कोई जानकारी नहीं भेजी जाएगी।')}</p>${call}${wa}`}
- <form method="post" action="/api/appointments">${input('name','Full name','पूरा नाम','required minlength="2" maxlength="90" autocomplete="name"')}${input('phone','Phone number','फ़ोन नंबर','type="tel" required pattern="[+]?[0-9]{10,15}" maxlength="16" autocomplete="tel"')}${input('email','Email (optional)','ईमेल (वैकल्पिक)','type="email" maxlength="180"')}<label>${t('Required service','सेवा')}<select required name="service"><option value="">${t('Choose service','सेवा चुनें')}</option>${list.map(([id,s])=>`<option value="${id}">${s}</option>`).join('')}</select></label>
- ${input('date','Preferred date','तारीख','type="date" required')}${input('time','Preferred time','समय','type="time" required')}
- <label>${t('Visit type','स्थान')}<select name="visit"><option value="clinic">${t('Clinic visit','क्लिनिक')}</option><option value="home">${t('Home visit','घर')}</option></select></label>
- <label>${t('Message (optional)','संदेश (वैकल्पिक)')}<textarea name="message" maxlength="400"></textarea></label>
- <label class="full"><input type="checkbox" required name="consent"> ${t('I agree to the clinic storing my details and contacting me about this request. Please omit sensitive medical information.','मैं इस अनुरोध के लिए जानकारी रखने और संपर्क करने की सहमति देता हूँ। संवेदनशील चिकित्सा जानकारी न लिखें।')}</label>
- <button class="btn full" ${enabled?'':'disabled'}>${t('Send request','अनुरोध भेजें')}</button></form><p role="status"></p></dialog>`
+ return header+(service||main())+footer+`<dialog id="light">${close}<img alt=""></dialog>`
 }
