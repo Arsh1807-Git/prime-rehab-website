@@ -12,6 +12,7 @@ export const treatments=[
 "cupping|Cupping and Hijama Therapy|Muscle discomfort|Questions about suction-based therapies|Discuss limited evidence and risks including skin marks, burns and infection before considering treatment|Discuss possible short-term relief and safer alternatives",
 "needling|Dry Needling|Local muscle tenderness|Muscle pain and tightness|Discuss thin-needle treatment, alternatives and risks such as bleeding and infection with a trained clinician|Explore possible temporary relief of muscle tension",
 "taping|Kinesio Taping|Discomfort during activity|Movement-related concerns|Check skin sensitivity and discuss elastic tape as an optional addition to exercise|Explore comfort during activity",
+"chiropractic|Chiropractic|Back or neck stiffness and discomfort|Back, neck and joint movement concerns|Assess first, then discuss hands-on joint techniques, their risks and other options before any treatment|Discuss possible short-term relief and easier movement",
 "home|Home Visit Physiotherapy|Difficulty travelling to the clinic|Rehabilitation needs at home|Check suitability, space and availability before planning a visit|Practise everyday tasks in familiar surroundings"
 ].map(s=>s.split("|"))
 export const hindi=[
@@ -27,6 +28,7 @@ export const hindi=[
 "कपिंग और हिजामा थेरेपी|मांसपेशियों में असुविधा|सक्शन थेरेपी से जुड़े सवाल|सीमित प्रमाण, निशान, जलन और संक्रमण के जोखिम पर चर्चा|अस्थायी राहत की संभावना और विकल्प समझना",
 "ड्राई नीडलिंग|मांसपेशियों में दर्द|मांसपेशियों में खिंचाव|प्रशिक्षित विशेषज्ञ से सुई के उपयोग, रक्तस्राव और संक्रमण पर चर्चा|तनाव में अस्थायी राहत की संभावना",
 "किनेसियो टेपिंग|गतिविधि में असुविधा|चलने से जुड़ी समस्याएँ|त्वचा की जाँच और व्यायाम के साथ टेप के विकल्प पर चर्चा|गतिविधि में आराम की संभावना",
+"काइरोप्रैक्टिक|पीठ या गर्दन में अकड़न और असुविधा|पीठ, गर्दन और जोड़ों की गति से जुड़ी समस्याएँ|पहले जाँच, फिर हाथों से की जाने वाली तकनीक, उसके जोखिम और विकल्पों पर चर्चा|अस्थायी राहत और गति में आसानी की संभावना",
 "घर पर फिजियोथेरेपी|क्लिनिक आने में कठिनाई|घर पर पुनर्वास|जगह, उपलब्धता और उपयुक्तता की जाँच|घर में रोज़ के कामों का अभ्यास"
 ].map((s,i)=>[treatments[i][0],...s.split("|")])
 export const faq=[

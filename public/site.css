@@ -71,9 +71,8 @@ aside a{display:grid;place-items:center;gap:1px}
 footer{padding-block:42px}
 .qa p{line-height:1.7;max-width:70ch}
 @media(max-width:780px){.entrance{aspect-ratio:1.22}.endbar{align-items:flex-start;flex-direction:column}}
-.photo.entrance {
-  aspect-ratio: 439 / 778;
-  width: 100%;
-  max-width: 380px;
-  justify-self: center;
-}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+.certs figure{margin:0}.certs img{display:block;width:100%;height:auto;border-radius:8px}.certs figcaption{margin-top:10px;font-weight:600}
+.photo.entrance,.photo:has(img[src*="clinic-entrance"]){aspect-ratio:3/4;width:100%;max-width:520px;justify-self:center}
+.photo img[src*="clinic-entrance"]{object-fit:contain;scale:1;transform:none}

@@ -9,5 +9,5 @@ export const clinic = {
     reviews: [] as { quote: string, hindi: string, author: string }[],
     social: [] as { name: string, url: string }[],
     logo: "/logo.png", doctor: "/doctor.png", hero: "/therapy.webp", home: "/home.webp",
-    gallery: [["/clinic.png", "Consultation room & equipment", "परामर्श कक्ष और उपकरण"], ["/entrance.png", "Clinic entrance", "क्लिनिक का प्रवेश द्वार"]]
+    gallery: [["/clinic.png", "Consultation room & equipment", "परामर्श कक्ष और उपकरण"], ["/clinic-entrance.jpg", "Clinic entrance", "क्लिनिक का प्रवेश द्वार"]]
 }
