@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
 const read=p=>readFileSync(p,'utf8')
 const code=['lib/clinic.ts','lib/data.ts','lib/icons.ts','lib/render.ts','public/interact.js'].map(file=>stripTypeScriptTypes(read(file).replace(/^import .*$/gm,'').replaceAll('export ','').replaceAll('process.env.SITE_URL','""').replaceAll('process.env.PUBLISH_REVIEWED','"false"'))).join('\n')
-const photos=Object.fromEntries(['logo.png','doctor.png','entrance.png','clinic.png','therapy.webp','home.webp'].map(name=>['/'+name,'data:image/'+name.split('.')[1]+';base64,'+readFileSync('public/'+name).toString('base64')]))
+const photos=Object.fromEntries(['logo.png','doctor.webp','entrance.webp','clinic.webp','therapy.webp','home.webp'].map(name=>['/'+name,'data:image/'+name.split('.')[1]+';base64,'+readFileSync('public/'+name).toString('base64')]))
 writeFileSync('Prime-Rehab-Preview.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prime Rehab • Offline preview</title><style>${read('public/site.css')}</style><body id="top"><div id="site"></div><script type="module">
 ${code}
 const c=clinic, photos=${JSON.stringify(photos)}
